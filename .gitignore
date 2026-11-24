@@ -1,0 +1,9 @@
+# Configuration locale (contient des identifiants/mot de passe)
+/includes/config.php
+
+# Fichiers locaux / éditeurs
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

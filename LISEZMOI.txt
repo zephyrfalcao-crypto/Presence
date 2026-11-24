@@ -1,0 +1,62 @@
+﻿FICHE DE PRÉSENCE - Guide d'installation
+=========================================
+
+Arborescence
+------------
+- index.php     : page d'entrée (connexion et tableau de bord)
+- pages/        : pages de l'application (appel, historique, export, etc.)
+- includes/     : fichiers partagés (config.php, outils.php, header.php, footer.php)
+- assets/css/   : feuille de style (style.css)
+- sql/          : scripts SQL (installation et mise à jour)
+- LISEZMOI.txt  : ce guide
+
+
+A) NOUVEL ORDINATEUR (base vide)
+--------------------------------
+1. Installer Laragon, puis cliquer sur « Démarrer tout ».
+2. Copier le dossier "presence" dans  laragon\www
+3. Ouvrir phpMyAdmin (http://localhost/phpmyadmin), onglet SQL,
+   coller le contenu de sql/installation_complete.sql, cliquer sur « Go ».
+4. Copier includes/config.example.php en includes/config.php, puis adapter
+   $host, $base, $user et $pass au MySQL de cet ordinateur (souvent mot de
+   passe vide avec Laragon).
+5. (Optionnel) Créer un premier compte en insérant un utilisateur dans la
+   table `utilisateurs` via phpMyAdmin (mot de passe haché avec
+   password_hash en PHP), ou adapter un script temporaire si besoin.
+6. Se connecter : http://localhost/presence/ (ou index.php)
+7. Ordre conseillé : Matières > Étudiants > Inscriptions > Faire l'appel.
+
+
+B) MISE À JOUR d'une installation existante
+-------------------------------------------
+1. Sauvegarder la base (phpMyAdmin > gestion_presence > Export > Go).
+2. Exécuter UNE SEULE FOIS sql/mise_a_jour.sql dans l'onglet SQL.
+3. Copier la nouvelle arborescence dans laragon\www\presence
+   SAUF includes/config.php (garder l'ancien, il contient ton mot de passe
+   MySQL). Si absent, partir de includes/config.example.php.
+4. Vérifier que assets/css/style.css est bien à jour.
+
+
+C) UTILISER L'APPLICATION DEPUIS D'AUTRES ORDINATEURS
+-----------------------------------------------------
+Un seul PC sert de serveur (Laragon démarré). Les autres s'y connectent
+avec un navigateur, sur le même Wi-Fi.
+1. Sur le PC serveur : ouvrir l'invite de commandes, taper  ipconfig
+   et noter l'adresse IPv4 (exemple : 192.168.1.25).
+2. Sur les autres PC : ouvrir  http://192.168.1.25/presence/
+3. Si la page ne s'ouvre pas : autoriser Apache dans le pare-feu Windows.
+4. L'adresse peut changer : relancer ipconfig si besoin.
+Chaque personne se connecte avec son propre compte
+(créé par l'administrateur dans la page « Comptes »).
+
+
+D) FONCTIONNEMENT
+-----------------
+- Connexion et déconnexion se font depuis la page d'accueil (index.php).
+- Statuts : Présent / Retard / Absent. Un retard compte comme une présence.
+- Seuls les étudiants inscrits à une matière apparaissent à l'appel.
+- Export CSV par matière (P = présent, R = retard, A = absent),
+  séparateur « ; », à ouvrir avec Excel.
+- Mon compte : choix de la couleur (bleu, rose, vert), de la disposition
+  du menu (haut ou gauche) et changement de mot de passe.
+- Faire une sauvegarde de la base régulièrement (phpMyAdmin > Export).
