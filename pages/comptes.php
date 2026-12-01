@@ -76,13 +76,25 @@ require __DIR__ . '/../includes/header.php';
         <input type="hidden" name="action" value="creer">
         <div><label>Identifiant</label><input type="text" name="nom" required></div>
         <div><label>Mot de passe (6 caractères min.)</label><input type="password" name="mot_de_passe" required minlength="6"></div>
-        <div>
-            <label>Rôle</label>
-            <select name="role">
-                <option value="chef">Chef de classe</option>
-                <option value="admin">Administrateur</option>
-            </select>
-        </div>
+        <fieldset class="choix-role">
+            <legend>Rôle</legend>
+            <label class="carte-role">
+                <input type="radio" name="role" value="chef" checked>
+                <span class="role-icone" aria-hidden="true">C</span>
+                <span class="role-texte">
+                    <strong>Chef de classe</strong>
+                    <small>Gère les présences et les cours</small>
+                </span>
+            </label>
+            <label class="carte-role">
+                <input type="radio" name="role" value="admin">
+                <span class="role-icone" aria-hidden="true">A</span>
+                <span class="role-texte">
+                    <strong>Administrateur</strong>
+                    <small>Accès complet à toutes les fonctions</small>
+                </span>
+            </label>
+        </fieldset>
         <button class="btn" type="submit">Créer le compte</button>
     </form>
 

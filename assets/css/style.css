@@ -238,6 +238,78 @@ tr.ligne-absent td { background: var(--rouge-fond); }
     margin-bottom: 26px;
 }
 .formulaire label, .bloc label.champ { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--gris); }
+.choix-role {
+    flex: 1 1 100%;
+    margin: 4px 0 2px;
+    padding: 0;
+    border: 0;
+}
+.choix-role legend {
+    margin-bottom: 8px;
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: 600;
+}
+.carte-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 245px;
+    margin-right: 10px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    border: 1px solid #c9cfdc;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, box-shadow .2s, transform .15s;
+}
+.carte-role:hover {
+    border-color: var(--principal-clair);
+    background: var(--teinte-claire);
+}
+.carte-role:active { transform: scale(.99); }
+.carte-role input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.carte-role:has(input:checked) {
+    border-color: var(--principal-clair);
+    background: var(--teinte);
+    box-shadow: 0 0 0 3px var(--halo);
+}
+.carte-role input:focus-visible ~ .role-icone {
+    outline: 2px solid var(--principal-clair);
+    outline-offset: 3px;
+}
+.role-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    background: var(--principal);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+.role-texte {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+.role-texte strong {
+    color: var(--texte);
+    font-size: 14px;
+}
+.role-texte small {
+    color: var(--gris);
+    font-size: 12px;
+    font-weight: 400;
+}
 input[type=text], input[type=date], input[type=password], select {
     padding: 10px 12px;
     border: 1px solid #c9cfdc;
@@ -245,12 +317,40 @@ input[type=text], input[type=date], input[type=password], select {
     font-family: inherit;
     font-size: 15px;
     background: #fff;
-    transition: border-color .2s, box-shadow .2s;
+    transition: border-color .2s, box-shadow .2s, background .2s;
 }
 input[type=text]:focus, input[type=date]:focus, input[type=password]:focus, select:focus {
     outline: none;
     border-color: var(--principal-clair);
     box-shadow: 0 0 0 3px var(--halo);
+}
+.formulaire select,
+.bloc select {
+    min-width: 220px;
+    min-height: 42px;
+    padding: 9px 42px 9px 13px;
+    border: 1px solid #c9cfdc;
+    border-radius: 9px;
+    background-color: #fff;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--principal-clair) 50%),
+        linear-gradient(135deg, var(--principal-clair) 50%, transparent 50%);
+    background-position:
+        calc(100% - 18px) 18px,
+        calc(100% - 13px) 18px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+.formulaire select:hover,
+.bloc select:hover {
+    border-color: var(--principal-clair);
+    background-color: var(--teinte-claire);
+}
+.liste-recherche {
+    font-weight: 600;
 }
 .en-ligne { display: inline-flex; gap: 6px; align-items: center; }
 .en-ligne input { padding: 6px 8px; font-size: 13px; width: 150px; }
