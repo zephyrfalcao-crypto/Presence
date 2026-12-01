@@ -50,7 +50,7 @@ if ($idCours > 0) {
                 "SELECT e.* FROM etudiants e
                  WHERE e.id IN (SELECT id_etudiant FROM inscriptions WHERE id_cours = :insc)
                     OR e.id IN (SELECT p.id_etudiant FROM presences p JOIN seances s ON s.id = p.id_seance $clause)
-                 ORDER BY e.nom, e.prenom"
+                 ORDER BY e.id"
             );
             $stmt->execute($params + [':insc' => $idCours]);
             $etudiants = $stmt->fetchAll();

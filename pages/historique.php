@@ -74,7 +74,7 @@ $sql = "SELECT e.id, e.matricule, e.nom, e.prenom,
         ) pr ON pr.id_etudiant = e.id
         $whereRecap
         GROUP BY e.id, e.matricule, e.nom, e.prenom
-        ORDER BY e.nom, e.prenom";
+        ORDER BY e.id";
 $stmt = $pdo->prepare($sql);
 $stmt->execute($paramsRecap);
 $recap = $stmt->fetchAll();
@@ -97,7 +97,7 @@ if (isset($_GET['seance'])) {
         $stmt = $pdo->prepare(
             "SELECT e.matricule, e.nom, e.prenom, p.statut
              FROM presences p JOIN etudiants e ON e.id = p.id_etudiant
-             WHERE p.id_seance = :id ORDER BY e.nom, e.prenom"
+             WHERE p.id_seance = :id ORDER BY e.id"
         );
         $stmt->execute([':id' => $detail['id']]);
         $detailLignes = $stmt->fetchAll();

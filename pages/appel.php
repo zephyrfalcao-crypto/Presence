@@ -20,7 +20,7 @@ function etudiantsDeLaSeance($pdo, $idCours, $idSeance) {
         "SELECT e.* FROM etudiants e
          WHERE e.id IN (SELECT id_etudiant FROM inscriptions WHERE id_cours = :c)
             OR e.id IN (SELECT id_etudiant FROM presences WHERE id_seance = :s)
-         ORDER BY e.nom, e.prenom"
+         ORDER BY e.id"
     );
     $stmt->execute([':c' => $idCours, ':s' => $idSeance]);
     return $stmt->fetchAll();

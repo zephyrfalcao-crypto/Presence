@@ -183,6 +183,46 @@
     });
   }
 
+  function initSelectSearch() {
+    document.querySelectorAll('select').forEach(function (select) {
+      if (select.dataset.searchReady === '1' || select.size > 1) return;
+
+      select.dataset.searchReady = '1';
+      select.classList.add('liste-recherche');
+      select.title = 'Tapez pour rechercher dans cette liste';
+
+      var typed = '';
+      var timer = null;
+
+      select.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (e.key.length !== 1) return;
+
+        typed += e.key.toLocaleLowerCase();
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          typed = '';
+        }, 700);
+
+        var match = null;
+        for (var i = 0; i < select.options.length; i++) {
+          var option = select.options[i];
+          var label = (option.textContent || '').toLocaleLowerCase();
+          if (option.value !== '' && label.indexOf(typed) !== -1) {
+            match = option;
+            break;
+          }
+        }
+
+        if (match) {
+          select.value = match.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          e.preventDefault();
+        }
+      });
+    });
+  }
+
   function initSubmitProtection() {
     document.querySelectorAll('form').forEach(function (form) {
       if (form.dataset.submitProtectionReady === '1') return;
@@ -223,6 +263,7 @@
     initFlashMessages();
     initConfirmForms();
     initPasswordToggles();
+    initSelectSearch();
     initSubmitProtection();
   });
 })();

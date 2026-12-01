@@ -8,7 +8,7 @@ $message = $_SESSION['flash'] ?? '';
 unset($_SESSION['flash']);
 
 $cours     = $pdo->query("SELECT * FROM cours ORDER BY intitule")->fetchAll();
-$etudiants = $pdo->query("SELECT * FROM etudiants ORDER BY nom, prenom")->fetchAll();
+$etudiants = $pdo->query("SELECT * FROM etudiants ORDER BY id")->fetchAll();
 
 $source  = ($_SERVER['REQUEST_METHOD'] === 'POST') ? $_POST : $_GET;
 $idCours = (int) ($source['cours'] ?? 0);

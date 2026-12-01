@@ -61,7 +61,7 @@ $etudiants = $pdo->query(
      LEFT JOIN inscriptions i ON i.id_etudiant = e.id
      LEFT JOIN cours c ON c.id = i.id_cours
      GROUP BY e.id, e.matricule, e.nom, e.prenom
-     ORDER BY e.nom, e.prenom"
+     ORDER BY e.id"
 )->fetchAll();
 
 $titre = 'Étudiants';
